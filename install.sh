@@ -1,23 +1,33 @@
 #!/bin/sh
-# Symlink every skills/<name> folder into ~/.claude/skills/<name>.
-# Why symlinks: the files stay in this repo (git history, PRs), but Claude Code
-# finds them where it looks for personal skills. Editing here = live immediately.
+# Symlink this repo's pieces to where the tools look for them:
+#   skills/<name>/      -> ~/.claude/skills/<name>          (Claude Code skills)
+#   fish/<fn>.fish      -> ~/.config/fish/functions/<fn>.fish (newproj, scratch, ...)
+#   git-hooks/pre-push  -> ~/.config/git/hooks/pre-push      (global, via core.hooksPath)
+# Why symlinks: files stay in this repo (git history, PRs), but each tool finds
+# them where it expects. Editing here = live immediately.
+# Never replaces a real file: move it away first (the message says how).
 set -eu
 
 repo="$(cd "$(dirname "$0")" && pwd)"
-dest="$HOME/.claude/skills"
-mkdir -p "$dest"
+
+link() {  # link <source> <destination>
+  src="$1"; dst="$2"
+  mkdir -p "$(dirname "$dst")"
+  if [ -L "$dst" ]; then
+    ln -sfn "$src" "$dst"; echo "updated  $dst"
+  elif [ -e "$dst" ]; then
+    echo "SKIPPED  $dst is a real file. Compare, then: mv '$dst' '$dst.bak' && $0" >&2
+  else
+    ln -s "$src" "$dst"; echo "linked   $dst"
+  fi
+}
 
 for dir in "$repo"/skills/*/; do
-  name="$(basename "$dir")"
-  link="$dest/$name"
-  if [ -L "$link" ]; then
-    ln -sfn "${dir%/}" "$link"          # already a symlink: repoint it
-    echo "updated  $link -> ${dir%/}"
-  elif [ -e "$link" ]; then
-    echo "SKIPPED  $link exists and is not a symlink (move it away first)" >&2
-  else
-    ln -s "${dir%/}" "$link"
-    echo "linked   $link -> ${dir%/}"
-  fi
+  link "${dir%/}" "$HOME/.claude/skills/$(basename "$dir")"
 done
+
+for f in "$repo"/fish/*.fish; do
+  link "$f" "$HOME/.config/fish/functions/$(basename "$f")"
+done
+
+link "$repo/git-hooks/pre-push" "$HOME/.config/git/hooks/pre-push"

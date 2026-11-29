@@ -1,9 +1,18 @@
 #!/bin/sh
-# Exception: the Obsidian vault has no PR flow; I push it to main myself after /eod.
+# Global pre-push hook (core.hooksPath = ~/.config/git/hooks).
+# Blocks every push that UPDATES main/master. Work reaches main only through PRs.
+#
+# Two exceptions:
+#  1. The Obsidian vault has no PR flow; I push it to main myself after /eod.
+#  2. CREATING main on a brand-new remote (newproj --gh's first push). Git sends
+#     an all-zero remote SHA when the branch doesn't exist on the remote yet.
+#     Once main exists, every later push to it is blocked again.
 top="$(git rev-parse --show-toplevel 2>/dev/null)"
 [ "$top" = "$HOME/Desktop/brain" ] && exit 0
 
+zero=0000000000000000000000000000000000000000
 while read lref lsha rref rsha; do
   case "$rref" in refs/heads/main|refs/heads/master)
+    [ "$rsha" = "$zero" ] && continue
     echo "Blocked: no direct pushes to main. Open a PR." >&2; exit 1;; esac
 done
