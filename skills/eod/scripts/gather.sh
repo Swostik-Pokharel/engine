@@ -48,6 +48,10 @@ for dir in "$ROOT"/*/; do
         git -C "$dir" show "$b:docs/log.md" 2>/dev/null; echo; done
       cat "$dir/docs/log.md" 2>/dev/null; } | log_entries)"
 
+  # unique files changed that day on any branch: concrete material for the quiz
+  files="$(git -C "$dir" log --all --since="$since" --until="$until" --name-only --format= 2>/dev/null |
+    awk 'NF && !seen[$0]++' | head -15 | sed 's/^/  /')"
+
   briefs="$(ls "$dir"/docs/briefs/"$day"-*.md 2>/dev/null | sed "s|$dir||")"
 
   if [ -z "$commits" ] && [ -z "$entries" ]; then
@@ -59,6 +63,7 @@ for dir in "$ROOT"/*/; do
   echo "## $p  [$status]  on branch: $(git -C "$dir" branch --show-current)"
   echo "### commits"
   echo "${commits:-  (none)}"
+  [ -n "$files" ] && { echo "### files touched (max 15)"; echo "$files"; }
   echo "### log.md entries"
   if [ -n "$entries" ]; then echo "$entries"; else echo "  (none: ask me what happened)"; fi
   [ -n "$briefs" ] && { echo "### briefs dated today"; echo "$briefs"; }

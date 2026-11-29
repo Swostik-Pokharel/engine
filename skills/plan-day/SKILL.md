@@ -24,6 +24,7 @@ A brief is good when a fresh Claude session could build it with zero chat histor
 
 ## Step 1: snapshot
 Run `~/.claude/skills/plan-day/scripts/status.sh`. If I gave an argument, focus on that project or idea.
+DATE = today, but if it's after 18:00 I'm planning **tomorrow**: use tomorrow's date and say so in one line.
 
 ## Step 2: show the morning (one screen max)
 Per active project: one line "Next: …" + any open PRs. Then open questions (newest 3).
