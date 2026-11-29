@@ -2,8 +2,8 @@
 
 ## Status
 - Phase: v0 being built (feat/engine-v0)
-- Last done: /eod v0 + /plan-day v0, tests, README (PR #1, draft)
-- Next: first real /eod run, then /plan-day; tune both
+- Last done: /eod v0 + /sod v0, tests, README (PR #1, draft)
+- Next: first real /eod run, then /sod; tune both
 - Blocked / don't understand: —
 
 ---

@@ -4,17 +4,17 @@ Two Claude Code skills that run my day:
 
 | command      | when           | reads                                               | writes                                                 |
 |--------------|----------------|-----------------------------------------------------|--------------------------------------------------------|
-| `/plan-day`  | morning (~15m) | `projects/INDEX.md`, vault `Projects/*.md` Status   | `<project>/docs/briefs/DATE-<slug>.md` on `feat/<slug>` |
+| `/sod`       | morning (~15m) | `projects/INDEX.md`, vault `Projects/*.md` Status   | `<project>/docs/briefs/DATE-<slug>.md` on `feat/<slug>` |
 | `/eod`       | evening        | today's commits + `docs/log.md` entries, all repos  | vault: Daily note, concept notes, open questions, Status |
 
-They feed each other: **`/eod` writes each project's "Next" line, and `/plan-day` turns it into a brief.**
+They feed each other: **`/eod` writes each project's "Next" line, and `/sod` turns it into a brief.**
 
 ```
             ┌───────────── vault: Projects/<p>.md  (## Status → Next: …) ◄──────────┐
             ▼                                                                       │
-  /plan-day ──► docs/briefs/DATE-x.md on feat/x ──► claude builds it ──► draft PR   │
-                                                       │                            │
-                                                       └─► docs/log.md entry ──► /eod
+  /sod ──► docs/briefs/DATE-x.md on feat/x ──► claude builds it ──► draft PR        │
+                                                  │                                 │
+                                                  └─► docs/log.md entry ──────► /eod
                                                                                  (quiz me,
                                                                                   write vault)
 ```
@@ -26,20 +26,24 @@ git clone git@github.com:Swostik-Pokharel/engine.git ~/Desktop/projects/engine
 cd ~/Desktop/projects/engine && ./install.sh
 ```
 
-`install.sh` symlinks `skills/plan-day` and `skills/eod` into `~/.claude/skills/`, which is where
+`install.sh` symlinks `skills/sod` and `skills/eod` into `~/.claude/skills/`, which is where
 Claude Code looks for personal skills. It also links the project fish functions and the global git
 hook (see [Project tooling](#project-tooling)). It never replaces a real file: it prints `SKIPPED`
-and the `mv` command to run once you've compared the two. Because they're symlinks, editing a file in this repo changes the
+and the `mv` command to run once you've compared the two.
+
+Because they're symlinks, editing a file in this repo changes the
 live skill straight away, and git tracks every change. Start a **new** `claude` session to pick up new skills.
 
 Both skills have `disable-model-invocation: true`: they only run when I type the command, so Claude
 can't decide to write to my vault on its own.
 
-## `/plan-day`: start of day
+## `/sod`: start of day
+
+`sod` = start of day, the pair to `eod`.
 
 ```
-/plan-day              # normal morning
-/plan-day homelab      # focus on one project or idea
+/sod              # normal morning
+/sod homelab      # focus on one project or idea
 ```
 
 1. **Snapshot** (`scripts/status.sh`, no tokens spent searching): for every `active`/`side-quest` project
@@ -79,7 +83,7 @@ Run after 18:00, it plans **tomorrow**. A brief is sized so one Claude session b
    - Concept notes in `Coding/`, `Maths/` or `Philosophy/`: new ones from a template (`status/seed`, ≥2 links,
      added to the hub note), existing ones get one line appended under `## Log`.
    - `Questions/open.md`: misses and "didn't understand" items as `- [ ]` lines.
-   - `Projects/<p>.md`: `## Status` replaced (this is what `/plan-day` reads), one History line appended.
+   - `Projects/<p>.md`: `## Status` replaced (this is what `/sod` reads), one History line appended.
 5. **Write and report** every file touched plus the git commit command. **I** edit the "Learned" lines
    and commit the vault myself. The skill never commits.
 
@@ -93,7 +97,7 @@ over tags, tags only from the fixed set in frontmatter.
 | which projects are in play    | `~/Desktop/projects/INDEX.md`           | me                       |
 | each project's Status / Next  | `~/Desktop/brain/Projects/<p>.md`       | `/eod`                   |
 | what happened in a session    | `<p>/docs/log.md` dated entries         | Claude, after each task  |
-| the day's work order          | `<p>/docs/briefs/DATE-<slug>.md`        | `/plan-day`              |
+| the day's work order          | `<p>/docs/briefs/DATE-<slug>.md`        | `/sod`              |
 | what I learned / didn't       | `~/Desktop/brain/Daily`, concept notes, `Questions/open.md` | `/eod` |
 
 The Status used to sit at the top of each project's `docs/log.md`. It moved to the vault because `/eod`
@@ -126,7 +130,7 @@ remote. Git sends an all-zero SHA for a branch the remote doesn't have yet, whic
 
 ```
 skills/
-  plan-day/  SKILL.md  scripts/status.sh  templates/brief.md
+  sod/       SKILL.md  scripts/status.sh  templates/brief.md
   eod/       SKILL.md  scripts/gather.sh  templates/{daily,concept,project}.md
 fish/        newproj, promote, scratch, _proj_scaffold, _proj_index_add, _proj_root
 git-hooks/   pre-push

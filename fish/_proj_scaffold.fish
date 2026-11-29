@@ -28,7 +28,7 @@ function _proj_scaffold --description 'Create pipeline files if missing (never o
             '- docs/vision.md: why and what' \
             '- docs/requirements.md: what done looks like' \
             '- docs/log.md: session log (append an entry after each task)' \
-            '- docs/briefs/: one brief per feature, written by /plan-day' >CLAUDE.md
+            '- docs/briefs/: one brief per feature, written by /sod' >CLAUDE.md
     end
 
     if not test -e docs/vision.md
@@ -39,7 +39,7 @@ function _proj_scaffold --description 'Create pipeline files if missing (never o
         printf '%s\n' \
             "# $name: requirements" \
             '' \
-            'What "done" means, checkable. /plan-day turns these into briefs.' \
+            'What "done" means, checkable. /sod turns these into briefs.' \
             '' \
             '## Must' \
             '- [ ] ' \

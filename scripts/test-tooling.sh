@@ -53,7 +53,7 @@ check "hook: vault may update main"  "(cd '$vh/Desktop/brain' && printf '%s\n' '
 fake="$tmp/home"; mkdir -p "$fake/.config/fish/functions"
 echo 'real' >"$fake/.config/fish/functions/scratch.fish"
 HOME="$fake" "$repo/install.sh" >/dev/null 2>"$tmp/err"
-check "install links skills"         "[ -L '$fake/.claude/skills/eod' ] && [ -L '$fake/.claude/skills/plan-day' ]"
+check "install links skills"         "[ -L '$fake/.claude/skills/eod' ] && [ -L '$fake/.claude/skills/sod' ]"
 check "install links fish fns"       "[ -L '$fake/.config/fish/functions/newproj.fish' ]"
 check "install links hook"           "[ -L '$fake/.config/git/hooks/pre-push' ]"
 check "install skips real files"     "[ ! -L '$fake/.config/fish/functions/scratch.fish' ] && grep -q SKIPPED '$tmp/err'"
