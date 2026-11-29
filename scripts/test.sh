@@ -81,5 +81,11 @@ git -C "$a" switch -q main
 echo "== check.sh"
 "$repo/scripts/check.sh" >/dev/null && echo "pass skills lint" || { echo "FAIL skills lint"; fails=$((fails+1)); }
 
+if [ -x "$repo/scripts/test-tooling.sh" ] && command -v fish >/dev/null; then
+  echo "== test-tooling.sh"
+  out="$("$repo/scripts/test-tooling.sh")" || fails=$((fails+1))
+  printf '%s\n' "$out" | grep -E '^FAIL|PASS$|FAILED$'
+fi
+
 echo; [ "$fails" -eq 0 ] && echo "ALL PASS" || echo "$fails FAILED"
 exit "$fails"
