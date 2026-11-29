@@ -50,7 +50,7 @@ Work out all of these first, then show me one compact list (file → what change
 
 1. **Daily note** `VAULT/Daily/DATE.md` from `templates/daily.md`. If it exists, append only the project
    sections that aren't there yet. "Learned" uses my quiz answers in first person, keeping my wording;
-   fix only what was wrong.
+   fix only what was wrong. With `quick` (no quiz): list the log's Concepts and add "(not quizzed)".
 2. **Concept notes**, one per real concept (not every buzzword; 0–4 a day is normal):
    - Name exists in the filename list → append one line under its `## Log`.
    - Near-duplicate exists (plural, case, synonym) → use the existing note, don't create a new one.
@@ -65,7 +65,8 @@ Work out all of these first, then show me one compact list (file → what change
      `PROJECTS/<project>/docs/log.md` if one exists.
    - Replace the `## Status` section: Phase, Last done (today), **Next** (one session-sized feature),
      Blocked/don't understand. Update the `_Updated … by /eod_` line. Append one line to `## History`.
-   - If "Next" isn't clear from the logs, ask me. `/plan-day` builds tomorrow's briefs from this line.
+   - Default "Next" = the `Next:` line of the project's latest log entry today. If there is none or it's
+     vague ("keep going"), ask me. `/plan-day` builds tomorrow's briefs from this line.
 
 ## Step 5: write and report
 Write the files. Then run `git -C VAULT status --short` and print:
