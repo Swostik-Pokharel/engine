@@ -21,5 +21,6 @@ function promote --description 'Move projects/scratch/<name> to projects/<name> 
     _proj_scaffold $argv[1]
     git add -A
     git commit -q -m "Promote $argv[1] from scratch"
+    _proj_index_add $argv[1] active
     echo "promote: $dst is now a full project (local only)."
 end
