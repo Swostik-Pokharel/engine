@@ -12,7 +12,7 @@ Paths (change here for the ThinkPad move):
 - VAULT = `~/Desktop/brain`
 - This skill's files: `~/.claude/skills/eod/` (scripts/, templates/)
 
-Goal: I can explain what got built today, and tomorrow's `/plan-day` knows where every project stands.
+Goal: I can explain what got built today, and tomorrow's `/sod` knows where every project stands.
 Source material is the digest below, **never the chat transcript**.
 
 ## Hard rules
@@ -66,7 +66,7 @@ Work out all of these first, then show me one compact list (file → what change
    - Replace the `## Status` section: Phase, Last done (today), **Next** (one session-sized feature),
      Blocked/don't understand. Update the `_Updated … by /eod_` line. Append one line to `## History`.
    - Default "Next" = the `Next:` line of the project's latest log entry today. If there is none or it's
-     vague ("keep going"), ask me. `/plan-day` builds tomorrow's briefs from this line.
+     vague ("keep going"), ask me. `/sod` builds tomorrow's briefs from this line.
 
 ## Step 5: write and report
 Write the files. Then run `git -C VAULT status --short` and print:

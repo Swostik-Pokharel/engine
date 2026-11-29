@@ -1,7 +1,7 @@
 # engine
 
 ## What it is
-Claude Code skills for my daily loop: `/plan-day` (start of day) and `/eod` (end of day).
+Claude Code skills for my daily loop: `/sod` (start of day) and `/eod` (end of day).
 Full vision in docs/vision.md. How they work: README.md.
 
 ## Layout

@@ -58,7 +58,7 @@ g2="$("$repo/skills/eod/scripts/gather.sh" 2001-01-01)"
 expect "explicit date works"          "Digest for 2001-01-01"       "$g2"
 
 echo "== status.sh"
-s="$("$repo/skills/plan-day/scripts/status.sh")"
+s="$("$repo/skills/sod/scripts/status.sh")"
 expect "alpha status from log.md"     "from-log-alpha"              "$s"
 expect "beta status from vault"       "from-vault-beta"             "$s"
 reject "vault beats log.md"           "from-log-beta"               "$s"

@@ -1,16 +1,16 @@
 ---
-name: plan-day
-description: Start-of-day routine. Reads projects/INDEX.md and each active project's Status from the vault, talks with me for ~15 minutes, then writes 1–3 feature briefs, each on its own fresh feature branch, ready for a Claude session to build. Run with /plan-day.
+name: sod
+description: Start-of-day routine. Reads projects/INDEX.md and each active project's Status from the vault, talks with me for ~15 minutes, then writes 1–3 feature briefs, each on its own fresh feature branch, ready for a Claude session to build. Run with /sod.
 argument-hint: "[project or idea to focus on]"
 disable-model-invocation: true
 ---
 
-# /plan-day: start of day
+# /sod: start of day (sod = start of day, pairs with /eod)
 
 Paths (change here for the ThinkPad move):
 - PROJECTS = `~/Desktop/projects`
 - VAULT = `~/Desktop/brain`
-- This skill's files: `~/.claude/skills/plan-day/` (scripts/, templates/)
+- This skill's files: `~/.claude/skills/sod/` (scripts/, templates/)
 
 Goal: in ~15 minutes, turn "where things stand" into 1–3 briefs I'd trust Claude to build without me.
 A brief is good when a fresh Claude session could build it with zero chat history.
@@ -23,7 +23,7 @@ A brief is good when a fresh Claude session could build it with zero chat histor
 - At most ~8 questions in the whole session. One question at a time, short (I answer by voice).
 
 ## Step 1: snapshot
-Run `~/.claude/skills/plan-day/scripts/status.sh`. If I gave an argument, focus on that project or idea.
+Run `~/.claude/skills/sod/scripts/status.sh`. If I gave an argument, focus on that project or idea.
 DATE = today, but if it's after 18:00 I'm planning **tomorrow**: use tomorrow's date and say so in one line.
 
 ## Step 2: show the morning (one screen max)
