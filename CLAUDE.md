@@ -7,11 +7,12 @@ Full vision in docs/vision.md. How they work: README.md.
 ## Layout
 - `skills/<name>/SKILL.md`: one folder per skill (frontmatter `name` + `description`, then instructions).
 - `skills/<name>/templates/`: files the skill copies or fills in (briefs, Daily notes).
-- `install.sh`: symlinks each `skills/<name>` into `~/.claude/skills/<name>`. Re-run after adding a skill.
+- `fish/`: project tooling (newproj, promote, scratch, scaffold). `git-hooks/pre-push`: global hook.
+- `install.sh`: symlinks skills, fish functions and the hook into place. Re-run after adding any of them.
 
 ## Run / test
 - `./install.sh` then start a fresh `claude` session; the skills show up in `/` autocomplete.
-- `./scripts/check.sh`: lints every SKILL.md (frontmatter present, name matches folder, templates exist).
+- Test: `scripts/check.sh && scripts/test.sh` (lint + fixture tests incl. test-tooling.sh). Run before every commit.
 
 ## Conventions
 - Skills are instructions for Claude, written in plain imperative steps. Keep each SKILL.md under ~150 lines;
