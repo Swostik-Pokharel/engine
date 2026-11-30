@@ -62,7 +62,7 @@ Run after 18:00, it plans **tomorrow**. A brief is sized so one Claude session b
 
 ```
 /eod                   # today (before 04:00 counts as yesterday)
-/eod quick             # no quiz
+/eod quick             # no quiz (still asks for the ramble)
 /eod 2026-11-28        # a specific day
 ```
 
@@ -74,13 +74,17 @@ Run after 18:00, it plans **tomorrow**. A brief is sized so one Claude session b
 3. **Quiz**: 3–5 short questions, one at a time, on the day's Concepts and Decisions plus one "predict
    what happens" question. Each answer gets marked solid, shaky or missed with a one-line correction.
    Things I logged as "Didn't understand" get **taught**, not quizzed.
-4. **Draft, show, wait for "go"**:
-   - `Daily/DATE.md`: per project Built / Learned (my answers, my wording) / Shaky / Didn't understand.
+4. **Ramble**: one light prompt ("what clicked, what bugged you, ideas, how today felt"), then it just
+   listens. At most one follow-up if I say very little. Runs with `quick` too; I can say "skip".
+5. **Draft, show, wait for "go"**, all written from **quiz answers + ramble, in my voice**. Any facts it
+   corrected get listed ("ramble said X, wrote Y"):
+   - `Daily/DATE.md`: per project Built / Learned / Shaky / Didn't understand / Ideas, then
+     `## In my words` (the ramble cleaned up into first-person paragraphs, my phrasing kept).
    - Concept notes in `Coding/`, `Maths/` or `Philosophy/`: new ones from a template (`status/seed`, ≥2 links,
-     added to the hub note), existing ones get one line appended under `## Log`.
-   - `Questions/open.md`: misses and "didn't understand" items as `- [ ]` lines.
+     added to the hub note), with a body in my words; existing ones get one line under `## Log`.
+   - `Questions/open.md`: misses, "didn't understand" items and questions I raised while rambling.
    - `Projects/<p>.md`: `## Status` replaced (this is what `/sod` reads), one History line appended.
-5. **Write and report** every file touched plus the git commit command. **I** edit the "Learned" lines
+6. **Write and report** every file touched plus the git commit command. **I** edit the "Learned" lines
    and commit the vault myself. The skill never commits.
 
 Vault rules it follows (from `docs/plans.md` §5): append only, unique concept-named notes, links

@@ -25,3 +25,15 @@ This is the input for the /eod Q&A.
   awk, BSD vs GNU date, fixture test, mutation testing
 - Didn't understand:
 - Next: run /eod tonight for real (first vault notes), then /plan-day tomorrow morning; tune both after the first run
+
+## 2026-11-30: /eod ramble step
+- Built: Step 3b in /eod: after the quiz, one light prompt and then I ramble uninterrupted. The Daily note,
+  concept notes and open questions are now written from quiz answers + ramble. New Daily sections:
+  "In my words" (ramble cleaned up, first person) and an Ideas line. README updated.
+- Decisions: the ramble is cleaned up in my voice, not stored raw (my choice); light prompt + at most one
+  follow-up so it stays a ramble, not a second quiz; `quick` skips the quiz but keeps the ramble;
+  fact corrections are listed before writing so the notes never silently change what I said;
+  stacked on feat/engine-v0 because PR #1 is still in review.
+- Concepts: stacked PRs, prompt design (open vs guided prompts), source material vs generated text
+- Didn't understand:
+- Next: tonight's real /eod: check that "In my words" sounds like me
