@@ -29,7 +29,7 @@ function newproj --description 'Full tier: new repo in projects/<name>, or anywh
     git add -A
     git commit -q -m "Start $name"
 
-    # uni work stays out of INDEX.md, so /plan-day never turns it into briefs
+    # uni work stays out of INDEX.md, so /sod never turns it into briefs
     if not set -q _flag_uni
         _proj_index_add $name active
     end
