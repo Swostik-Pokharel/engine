@@ -1,20 +1,22 @@
 # engine
 
-Two Claude Code skills that run my day:
+Three Claude Code skills that run my day:
 
 | command      | when           | reads                                               | writes                                                 |
 |--------------|----------------|-----------------------------------------------------|--------------------------------------------------------|
 | `/sod`       | morning (~15m) | `projects/INDEX.md`, vault `Projects/*.md` Status   | `<project>/docs/briefs/DATE-<slug>.md` on `feat/<slug>` |
+| `/eos`       | session end ~3m| this branch vs `main`                               | the session's `docs/log.md` entry, on the branch         |
 | `/eod`       | evening        | today's commits + `docs/log.md` entries, all repos  | vault: Daily note, concept notes, open questions, Status |
 
 They feed each other: **`/eod` writes each project's "Next" line, and `/sod` turns it into a brief.**
+`/eos` sits in between: right after a session, I explain the work back, and that goes into the log for `/eod`.
 
 ```
             ┌───────────── vault: Projects/<p>.md  (## Status → Next: …) ◄──────────┐
             ▼                                                                       │
   /sod ──► docs/briefs/DATE-x.md on feat/x ──► claude builds it ──► draft PR        │
                                                   │                                 │
-                                                  └─► docs/log.md entry ──────► /eod
+                                                  └─► /eos: log entry ────────► /eod
                                                                                  (quiz me,
                                                                                   write vault)
 ```
@@ -58,11 +60,34 @@ can't decide to write to my vault on its own.
 Run after 18:00, it plans **tomorrow**. A brief is sized so one Claude session builds it into one draft PR.
 "Done when" has to be checkable (a command, a test, a URL) so unattended work can verify itself.
 
+## `/eos`: end of session
+
+```
+/eos                   # in the project folder, on the feature branch
+/eos ~/Desktop/projects/netpulse
+```
+
+The 3-minute fix for saying "yes yes yes" to Claude without understanding. Run it when a session ends,
+or in the evening while reviewing an unattended PR, before you squash-merge it.
+
+1. `scripts/session.sh` shows only what **this branch** did vs `main`: commits, files, the log lines it added.
+   On `main` it refuses (exit 2), because there's no session to compare and the log commit would land on main.
+2. A 3-line recap: what got built and the 1–2 concepts that matter.
+3. **Two** explain-back questions ("what does X do?", "why X instead of Y?"), each marked solid, shaky or missed
+   with a one-line correction.
+4. One ramble prompt: "anything that confused you or felt like magic?"
+5. It fills the session's log entry: `Concepts`, `In my words` (my answers, my voice), `Didn't understand`
+   (no longer always empty) and `Checked: /eos solid n · shaky n · missed n`. Then it commits and pushes that
+   on the feature branch.
+
+`/eod` uses this: it doesn't re-quiz concepts that `/eos` marked solid, it spends its questions on the shaky ones,
+and it reuses the `In my words` lines in the vault notes.
+
 ## `/eod`: end of day
 
 ```
 /eod                   # today (before 04:00 counts as yesterday)
-/eod quick             # no quiz
+/eod quick             # no quiz (still asks for the ramble)
 /eod 2026-11-28        # a specific day
 ```
 
@@ -74,13 +99,17 @@ Run after 18:00, it plans **tomorrow**. A brief is sized so one Claude session b
 3. **Quiz**: 3–5 short questions, one at a time, on the day's Concepts and Decisions plus one "predict
    what happens" question. Each answer gets marked solid, shaky or missed with a one-line correction.
    Things I logged as "Didn't understand" get **taught**, not quizzed.
-4. **Draft, show, wait for "go"**:
-   - `Daily/DATE.md`: per project Built / Learned (my answers, my wording) / Shaky / Didn't understand.
+4. **Ramble**: one light prompt ("what clicked, what bugged you, ideas, how today felt"), then it just
+   listens. At most one follow-up if I say very little. Runs with `quick` too; I can say "skip".
+5. **Draft, show, wait for "go"**, all written from **quiz answers + ramble, in my voice**. Any facts it
+   corrected get listed ("ramble said X, wrote Y"):
+   - `Daily/DATE.md`: per project Built / Learned / Shaky / Didn't understand / Ideas, then
+     `## In my words` (the ramble cleaned up into first-person paragraphs, my phrasing kept).
    - Concept notes in `Coding/`, `Maths/` or `Philosophy/`: new ones from a template (`status/seed`, ≥2 links,
-     added to the hub note), existing ones get one line appended under `## Log`.
-   - `Questions/open.md`: misses and "didn't understand" items as `- [ ]` lines.
+     added to the hub note), with a body in my words; existing ones get one line under `## Log`.
+   - `Questions/open.md`: misses, "didn't understand" items and questions I raised while rambling.
    - `Projects/<p>.md`: `## Status` replaced (this is what `/sod` reads), one History line appended.
-5. **Write and report** every file touched plus the git commit command. **I** edit the "Learned" lines
+6. **Write and report** every file touched plus the git commit command. **I** edit the "Learned" lines
    and commit the vault myself. The skill never commits.
 
 Vault rules it follows (from `docs/plans.md` §5): append only, unique concept-named notes, links
@@ -92,7 +121,7 @@ over tags, tags only from the fixed set in frontmatter.
 |-------------------------------|-----------------------------------------|--------------------------|
 | which projects are in play    | `~/Desktop/projects/INDEX.md`           | me                       |
 | each project's Status / Next  | `~/Desktop/brain/Projects/<p>.md`       | `/eod`                   |
-| what happened in a session    | `<p>/docs/log.md` dated entries         | Claude, after each task  |
+| what happened in a session    | `<p>/docs/log.md` dated entries         | Claude + `/eos`          |
 | the day's work order          | `<p>/docs/briefs/DATE-<slug>.md`        | `/sod`              |
 | what I learned / didn't       | `~/Desktop/brain/Daily`, concept notes, `Questions/open.md` | `/eod` |
 
@@ -106,6 +135,7 @@ The old log.md blocks are only read once, to seed a project's vault note the fir
 skills/
   sod/       SKILL.md  scripts/status.sh  templates/brief.md
   eod/       SKILL.md  scripts/gather.sh  templates/{daily,concept,project}.md
+  eos/       SKILL.md  scripts/session.sh
 scripts/
   check.sh   lint: frontmatter, name = folder, referenced files exist, length
   test.sh    fixture test: fake projects + vault in a temp dir, asserts what both scripts print

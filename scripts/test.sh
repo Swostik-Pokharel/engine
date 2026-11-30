@@ -66,6 +66,18 @@ reject "status stops at next section" "old"                         "$s"
 reject "done project skipped"         "## gamma"                    "$s"
 expect "open question counted"        "1 unchecked"                 "$s"
 
+echo "== session.sh (eos)"
+e="$("$repo/skills/eos/scripts/session.sh" "$a")"; code=$?
+expect "refuses on main"              "ON_MAIN"                     "$e"
+[ "$code" -eq 2 ] && echo "pass main exits 2" || { echo "FAIL main exits 2 (got $code)"; fails=$((fails+1)); }
+git -C "$a" switch -q feat/thing
+e="$("$repo/skills/eos/scripts/session.sh" "$a")"
+expect "branch commit shown"          "wire-up-xyz"                 "$e"
+reject "main commit not shown"        "start alpha"                 "$e"
+expect "branch log lines shown"       "Built: the thing"            "$e"
+reject "main log lines not shown"     "from-log-alpha"              "$e"
+git -C "$a" switch -q main
+
 echo "== check.sh"
 "$repo/scripts/check.sh" >/dev/null && echo "pass skills lint" || { echo "FAIL skills lint"; fails=$((fails+1)); }
 

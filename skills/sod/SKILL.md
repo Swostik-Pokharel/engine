@@ -58,5 +58,6 @@ Print, per brief:
 - the brief path and branch,
 - a one-line kick-off I can paste:
   `cd ~/Desktop/projects/<project> && git switch feat/<slug> && claude "Read docs/briefs/DATE-<slug>.md and build it. Plan first."`
+- a reminder: when the session ends (or when reviewing its PR), run `/eos` on that branch.
 
 Then stop. Building happens in a fresh session per brief, not in this one.

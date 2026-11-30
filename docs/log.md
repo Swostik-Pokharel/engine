@@ -25,3 +25,27 @@ This is the input for the /eod Q&A.
   awk, BSD vs GNU date, fixture test, mutation testing
 - Didn't understand:
 - Next: run /eod tonight for real (first vault notes), then /plan-day tomorrow morning; tune both after the first run
+
+## 2026-11-30: /eod ramble step
+- Built: Step 3b in /eod: after the quiz, one light prompt and then I ramble uninterrupted. The Daily note,
+  concept notes and open questions are now written from quiz answers + ramble. New Daily sections:
+  "In my words" (ramble cleaned up, first person) and an Ideas line. README updated.
+- Decisions: the ramble is cleaned up in my voice, not stored raw (my choice); light prompt + at most one
+  follow-up so it stays a ramble, not a second quiz; `quick` skips the quiz but keeps the ramble;
+  fact corrections are listed before writing so the notes never silently change what I said;
+  stacked on feat/engine-v0 because PR #1 is still in review.
+- Concepts: stacked PRs, prompt design (open vs guided prompts), source material vs generated text
+- Didn't understand:
+- Next: tonight's real /eod: check that "In my words" sounds like me
+
+## 2026-11-30: /eos end-of-session check
+- Built: /eos skill + scripts/session.sh (what this branch did vs main; exit 2 on main). Recap, 2 explain-back
+  questions, one "what confused you" prompt, then it fills the session's log entry (Concepts, In my words,
+  Didn't understand, Checked) and commits it on the feature branch. /eod skips concepts /eos marked solid;
+  /sod's hand-off and the brief template remind me to run it. 6 new fixture checks + mutation check.
+- Decisions: tiny on purpose (2 questions, no vault writes) so I actually run it; explain-back while it's fresh
+  beats a quiz hours later; logs on the branch so it travels with the PR; usable as a gate before squash-merging
+  unattended PRs; stacked on feat/eod-ramble since both edit eod's SKILL.md.
+- Concepts: Retrieval practice, Branch diff (main...HEAD vs main..HEAD), exit codes as signals
+- Didn't understand:
+- Next: use /eos for real at the end of the next session; see if 2 questions is the right size
