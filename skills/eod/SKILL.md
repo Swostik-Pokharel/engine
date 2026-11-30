@@ -39,6 +39,9 @@ Pick **3–5 questions in total** across all projects, best first:
 2. Decisions (why X instead of Y? what breaks if we hadn't?).
 3. A "predict" question about today's code (what happens if I run/delete/change …?).
 Never quiz on items listed under "Didn't understand"; **teach** those instead in 3–5 lines after the quiz.
+Entries with a `Checked: /eos …` line were already explained back in the session: don't re-ask those concepts
+unless they were shaky/missed. Spend the questions on shaky ones and on sessions that had no `/eos`.
+Their `In my words:` lines are my own explanations: reuse them as source text for the notes.
 
 Rules: one question at a time, under 25 words, wait for my answer. I talk through Wispr Flow / voice,
 so answers are rambly: judge the idea, not the wording. After each answer give 1–2 lines:
