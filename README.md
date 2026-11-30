@@ -28,8 +28,12 @@ git clone git@github.com:Swostik-Pokharel/engine.git ~/Desktop/projects/engine
 cd ~/Desktop/projects/engine && ./install.sh
 ```
 
-`install.sh` symlinks `skills/sod` and `skills/eod` into `~/.claude/skills/`, which is where
-Claude Code looks for personal skills. Because they're symlinks, editing a file in this repo changes the
+`install.sh` symlinks `skills/sod`, `skills/eos` and `skills/eod` into `~/.claude/skills/`, which is where
+Claude Code looks for personal skills. It also links the project fish functions and the global git
+hook (see [Project tooling](#project-tooling)). It never replaces a real file: it prints `SKIPPED`
+and the `mv` command to run once you've compared the two.
+
+Because they're symlinks, editing a file in this repo changes the
 live skill straight away, and git tracks every change. Start a **new** `claude` session to pick up new skills.
 
 Both skills have `disable-model-invocation: true`: they only run when I type the command, so Claude
@@ -129,6 +133,28 @@ The Status used to sit at the top of each project's `docs/log.md`. It moved to t
 can't commit to `main` in project repos, so edits there would sit uncommitted and drift between branches.
 The old log.md blocks are only read once, to seed a project's vault note the first time.
 
+## Project tooling
+
+The fish functions that make projects also live here (`fish/`, linked into `~/.config/fish/functions/`),
+so changes to them get a PR like everything else.
+
+| command                          | does                                                                  |
+|----------------------------------|-----------------------------------------------------------------------|
+| `scratch <name>`                 | `projects/scratch/<name>`, no git, no ceremony                        |
+| `newproj [--py] [--gh] <name>`   | repo + scaffold + first commit + INDEX row; `--gh` makes a private GitHub repo and pushes |
+| `newproj --uni [--py] <path>`    | same under `~/Desktop/uni`, **no** INDEX row (uni work never becomes a brief) |
+| `promote <name>`                 | scratch → full project (scaffold + commit + INDEX row)                |
+
+The scaffold (never overwrites existing files) creates: `README.md`, `CLAUDE.md` (with a one-command
+Test line so unattended work can check itself), `docs/{vision,requirements,log}.md` (log starts with a
+Status block that seeds the vault note), `docs/briefs/`, `.env.example`, `.gitignore`, and
+`.claude/settings.json` (denies Claude reading or editing `.env`).
+
+**Global pre-push hook** (`git-hooks/pre-push`): blocks every push that *updates* `main`/`master`.
+Two exceptions: the vault (`~/Desktop/brain`, which I push myself), and *creating* `main` on a brand-new
+remote. Git sends an all-zero SHA for a branch the remote doesn't have yet, which is what lets
+`newproj --gh` do its first push.
+
 ## Repo layout
 
 ```
@@ -136,13 +162,16 @@ skills/
   sod/       SKILL.md  scripts/status.sh  templates/brief.md
   eod/       SKILL.md  scripts/gather.sh  templates/{daily,concept,project}.md
   eos/       SKILL.md  scripts/session.sh
+fish/        newproj, promote, scratch, _proj_scaffold, _proj_index_add, _proj_root
+git-hooks/   pre-push
 scripts/
-  check.sh   lint: frontmatter, name = folder, referenced files exist, length
-  test.sh    fixture test: fake projects + vault in a temp dir, asserts what both scripts print
-install.sh   symlink skills into ~/.claude/skills
+  check.sh         lint: frontmatter, name = folder, referenced files exist, length
+  test.sh          fixture test: fake projects + vault in a temp dir, asserts what both scripts print
+  test-tooling.sh  newproj/scaffold/INDEX, hook rules and install.sh, in a fake HOME
+install.sh   symlink skills, fish functions and the hook into place
 ```
 
-Before committing: `scripts/check.sh && scripts/test.sh`.
+Before committing: `scripts/check.sh && scripts/test.sh` (it runs test-tooling.sh too).
 
 ## Moving to the ThinkPad
 
