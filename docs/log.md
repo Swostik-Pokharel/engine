@@ -37,3 +37,15 @@ This is the input for the /eod Q&A.
 - Concepts: stacked PRs, prompt design (open vs guided prompts), source material vs generated text
 - Didn't understand:
 - Next: tonight's real /eod: check that "In my words" sounds like me
+
+## 2026-11-30: /eos end-of-session check
+- Built: /eos skill + scripts/session.sh (what this branch did vs main; exit 2 on main). Recap, 2 explain-back
+  questions, one "what confused you" prompt, then it fills the session's log entry (Concepts, In my words,
+  Didn't understand, Checked) and commits it on the feature branch. /eod skips concepts /eos marked solid;
+  /sod's hand-off and the brief template remind me to run it. 6 new fixture checks + mutation check.
+- Decisions: tiny on purpose (2 questions, no vault writes) so I actually run it; explain-back while it's fresh
+  beats a quiz hours later; logs on the branch so it travels with the PR; usable as a gate before squash-merging
+  unattended PRs; stacked on feat/eod-ramble since both edit eod's SKILL.md.
+- Concepts: Retrieval practice, Branch diff (main...HEAD vs main..HEAD), exit codes as signals
+- Didn't understand:
+- Next: use /eos for real at the end of the next session; see if 2 questions is the right size

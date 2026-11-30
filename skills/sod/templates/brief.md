@@ -14,6 +14,7 @@
 - [ ] {{checkable outcome, e.g. "`curl :3001` returns 200 from the Mac"}}
 - [ ] {{test or check command passes: `…`}}
 - [ ] docs/log.md entry written (Built / Decisions / Concepts / Didn't understand / Next)
+- [ ] `/eos` run with me (attended), or left for my PR review (unattended)
 - [ ] draft PR open, body says what was built and why
 
 ## Out of scope
