@@ -1,6 +1,6 @@
 ---
 name: eod
-description: End-of-day routine. Digests today's commits and docs/log.md entries across all projects, quizzes me on what I learned, then writes a Daily note, concept notes, open questions and project Status into the Obsidian vault. Run with /eod, /eod quick (no quiz) or /eod YYYY-MM-DD.
+description: End-of-day routine. Digests today's commits and docs/log.md entries across all projects, quizzes me on what I learned, lets me ramble, then writes (from both) a Daily note, concept notes, open questions and project Status into the Obsidian vault. Run with /eod, /eod quick (no quiz) or /eod YYYY-MM-DD.
 argument-hint: "[quick] [YYYY-MM-DD]"
 disable-model-invocation: true
 ---
@@ -45,21 +45,36 @@ so answers are rambly: judge the idea, not the wording. After each answer give 1
 what was right, what was missing, the correct core idea in one sentence. Mark it **solid**, **shaky** or **missed**.
 Don't move on with a wrong idea uncorrected. If I say "skip" or "don't know", mark missed and give the answer.
 
+## Step 3b: ramble (also with `quick`; I can say "skip")
+Ask once: *"Ramble time: what clicked, what bugged you, ideas, how today felt, anything."*
+Then just listen. No interrupting, no correcting, no grading: rambly is the point.
+If the answer is under ~2 sentences, ask **one** follow-up picked from the day
+("anything about <concept> you'd explain differently now?"), then move on.
+Keep the ramble as source material for Step 4, together with the quiz answers.
+
 ## Step 4: draft every change, then show it before writing
-Work out all of these first, then show me one compact list (file → what changes) and wait for "go" (or edits):
+Work out all of these first, then show me one compact list (file → what changes) and wait for "go" (or edits).
+Write from **my quiz answers + my ramble**, in my voice: first person, my phrasing, my opinions.
+Fix wrong facts, but list every fix in the summary ("ramble said X, wrote Y") so I see it.
 
 1. **Daily note** `VAULT/Daily/DATE.md` from `templates/daily.md`. If it exists, append only the project
-   sections that aren't there yet. "Learned" uses my quiz answers in first person, keeping my wording;
-   fix only what was wrong. With `quick` (no quiz): list the log's Concepts and add "(not quizzed)".
+   sections that aren't there yet.
+   - "Learned": from quiz answers **and** ramble. With `quick` and no ramble: the log's Concepts + "(not quizzed)".
+   - "Ideas": things I said I want to try or build. If one fits a project's Next, **ask** before using it.
+   - `## In my words`: the ramble cleaned up into short first-person paragraphs. Keep my wording, opinions,
+     jokes and tangents that carry an idea; drop filler, repeats and "um, like". Don't summarise it into your voice.
+     Omit the section if I skipped the ramble.
 2. **Concept notes**, one per real concept (not every buzzword; 0–4 a day is normal):
    - Name exists in the filename list → append one line under its `## Log`.
    - Near-duplicate exists (plural, case, synonym) → use the existing note, don't create a new one.
    - New → create from `templates/concept.md` in `Coding/`, `Maths/` or `Philosophy/`, tagged `status/seed`.
+     Its body is what **I** said about it (quiz or ramble), facts corrected, not a textbook definition.
+     The `## Log` line may quote a short phrase of mine.
      It must link to ≥2 notes: its hub (`Coding`/`Maths`/`Philosophy`), the project note, plus related existing ones.
    - Add new concepts to the hub note (`VAULT/<Hub>.md`, create it as a plain list if missing): `- [[Concept]]`.
    - Concepts marked **shaky/missed** get listed under Daily "Shaky".
 3. **Open questions** `VAULT/Questions/open.md`: append `- [ ] <question> ([[project]], [[DATE]])` for each
-   "Didn't understand" item and each **missed** quiz answer. Create the file with a `# Open questions` heading if missing.
+   "Didn't understand" item, each **missed** quiz answer, and each question I raised while rambling. Create the file with a `# Open questions` heading if missing.
 4. **Project note** `VAULT/Projects/<project>.md` for each project in the digest:
    - Missing → create from `templates/project.md`, seeding Status from the `## Status` block at the top of
      `PROJECTS/<project>/docs/log.md` if one exists.
